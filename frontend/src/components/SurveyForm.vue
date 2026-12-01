@@ -88,7 +88,7 @@
 </template>
 
 <script>
-import axios from 'axios'
+import axios from '../survey-client'
 export default {
   name: "SurveyForm",
   data() {

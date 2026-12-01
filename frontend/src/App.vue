@@ -11,11 +11,13 @@
     </div>
   </nav>
 
+  <p v-if="portfolio" class="alert alert-light m-0 text-center">Interactive demo. Use fictional details. Records stay in this browser tab.</p>
   <router-view />
 </template>
 
 <script>
 export default {
-  name: 'App'
+  name: 'App',
+  data: () => ({ portfolio: import.meta.env.MODE === 'portfolio' })
 }
 </script>

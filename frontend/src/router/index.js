@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import WelcomePage from '../components/WelcomePage.vue'
 import SurveyForm from '../components/SurveyForm.vue'
 import SurveyList from '../components/SurveyList.vue'
@@ -11,6 +11,6 @@ const routes = [
 ]
 
 export default createRouter({
-  history: createWebHistory(),
+  history: import.meta.env.MODE === "portfolio" ? createWebHashHistory() : createWebHistory(),
   routes
 })
