@@ -1,29 +1,26 @@
-# GMU Student Survey - Full Stack Application
+# Campus Survey
 
-## 🎥 Demo Video
+A campus visitor can submit feedback, browse responses, edit a survey and delete it. The Vue 3 interface calls a FastAPI service that persists responses in SQLite. This local demo grew out of SWE 642 coursework at George Mason University.
 
-[Click here to watch the demo](https://drive.google.com/file/d/1RFvPG1xXXfSrFzZqiu8g3N7WPPTrJAl0/view?usp=drive_link)
+## Run locally
 
-This is a full-stack web application developed as part of SWE 642 coursework at George Mason University. The app collects feedback from prospective students after campus visits and stores survey responses in a backend database.
+Use Python 3.10+ and Node.js 22. From the repository root, start the API in a virtual environment.
 
-- **Frontend**: Vue 3 with Vite
-- **Backend**: Node.js with Express
-- **Database**: MongoDB (or specify if different)
-- **Package Managers**: npm for both frontend and backend
-- **Type**: Educational project with clean modular codebase
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+python -m uvicorn app:app --app-dir backend --port 8080
+```
 
----
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. In a second terminal, start the frontend.
 
-## 🚀 Features
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-### Frontend (Vue + Vite)
-- Dynamic survey form with validations
-- Real-time feedback entry
-- Axios integration with backend APIs
-- Responsive design
+Open http://localhost:4200 and submit a fictional campus visit. Open the survey list, edit a comment, refresh to verify persistence, then delete the entry. The API reference is at http://localhost:8080/docs. The development proxy forwards browser requests to the local API. Anyone with access to the running demo can view and edit its records, so use sample data.
 
-### Backend (Node.js + Express)
-- RESTful API for survey submissions
-- Modular routes and controllers
-- Input validation and error handling
-- API response with success/failure status
+[Original coursework demo](https://drive.google.com/file/d/1RFvPG1xXXfSrFzZqiu8g3N7WPPTrJAl0/view?usp=drive_link)

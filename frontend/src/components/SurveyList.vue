@@ -71,13 +71,13 @@ export default {
   },
   methods: {
     loadSurveys() {
-      axios.get('http://localhost:8080/api/surveys').then(res => {
+      axios.get('/api/surveys').then(res => {
         this.surveys = res.data
       })
     },
     deleteSurvey(id) {
       if (confirm("Are you sure you want to delete this survey?")) {
-        axios.delete(`http://localhost:8080/api/surveys/${id}`).then(() => {
+        axios.delete(`/api/surveys/${id}`).then(() => {
           this.loadSurveys()
         })
       }

@@ -112,7 +112,7 @@ export default {
     const id = this.$route.params.id
     if (id) {
       this.isEdit = true
-      axios.get(`http://localhost:8080/api/surveys`).then(res => {
+      axios.get(`/api/surveys`).then(res => {
         const found = res.data.find(s => s.surveyId == id)
         if (found) {
           this.survey = { ...found }
@@ -151,8 +151,8 @@ export default {
 
       const method = this.isEdit ? 'put' : 'post'
       const url = this.isEdit
-        ? `http://localhost:8080/api/surveys/${this.survey.surveyId}`
-        : `http://localhost:8080/api/surveys`
+        ? `/api/surveys/${this.survey.surveyId}`
+        : `/api/surveys`
       axios[method](url, this.survey).then(() => {
         this.$router.push('/surveys')
       })
